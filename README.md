@@ -47,18 +47,18 @@ build-on-neon-platform/
 bun install
 
 # link the Neon project + pull env (DATABASE_URL + storage vars) into .env.local
-neonctl link
-neonctl deploy            # provision the public_read bucket from neon.ts
+neon link
+neon deploy            # provision the public_read bucket from neon.ts
 bun run db:push           # apply the Drizzle schema
 
 # upload screenshots into the public bucket (authenticated write via the CLI)
-neonctl bucket object put screenshots/<key>.png --file <local.png> --content-type image/png
+neon bucket object put screenshots/<key>.png --file <local.png> --content-type image/png
 
 bun run seed              # seed showcase rows (reads AWS_ENDPOINT_URL_S3 to build URLs)
 bun run dev               # http://localhost:3000
 ```
 
-> Object Storage is a Neon preview feature, available on new projects in `us-east-2`.
+> Object Storage is available on new projects in `us-east-2`.
 
 ## Deploy
 

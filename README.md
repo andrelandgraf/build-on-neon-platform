@@ -2,9 +2,9 @@
 
 A showcase of real apps built on the **Neon platform** — Postgres, Auth, Functions, Object Storage, and the AI Gateway.
 
-**Live demo:** https://build-on-neon-platform.vercel.app
+**Live demo:** https://build-on-neon.vercel.app
 
-Choose a service to filter the gallery. The URL keeps the filter, for example `/?service=Object+Storage`. Select **All apps** to reset it. Open a screenshot or **Live demo** to try an app, **Code** to inspect its source or **Details** to see how it uses Neon.
+Choose a service to filter the gallery. The URL keeps the filter, for example `/?service=Realtime`. Select **All apps** to reset it. Open **Details** to see how an app uses Neon and what access it requires. Cards with a live demo link to it from the screenshot and **Live demo**. **Code** opens the public repository when available.
 
 The twist: this site is itself a Neon demo. Its content lives in **Neon Postgres** and every screenshot streams from a **Neon Object Storage public bucket** — served **straight from Vercel, with no Neon Function in the loop**.
 
@@ -56,7 +56,7 @@ bun run db:push           # apply the Drizzle schema
 # upload screenshots into the public bucket (authenticated write via the CLI)
 neon bucket object put screenshots/<key>.png --file <local.png> --content-type image/png
 
-bun run seed              # seed showcase rows (reads AWS_ENDPOINT_URL_S3 to build URLs)
+bun run seed              # replaces every row; use only on a disposable local database
 bun run dev               # http://localhost:3000
 ```
 
@@ -64,13 +64,17 @@ bun run dev               # http://localhost:3000
 
 ## Deploy
 
+The gallery reads `showcase_apps` on each request. To add an example, upload its screenshot under a new key and insert a row with a unique slug. Use an empty string for an unavailable `live_url` or `repo_url`. Keep the local seed in sync with the catalog.
+
+To deploy your own copy:
+
 ```bash
 vercel link
 vercel env add DATABASE_URL production   # the pooled Neon connection string
 vercel deploy --prod
 ```
 
-The app only needs `DATABASE_URL` at runtime — screenshots are public URLs already stored in Postgres.
+The app only needs `DATABASE_URL` at runtime. Use a separate database for previews.
 
 ---
 

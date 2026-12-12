@@ -44,7 +44,7 @@ export default function RootLayout({
             </Link>
             <nav aria-label="Resources" className="flex items-center gap-5 sm:gap-8">
               <a
-                href="https://github.com/andrelandgraf/build-on-neon-platform"
+                href="https://github.com/neon-solutions/build-on-neon-platform"
                 target="_blank"
                 rel="noreferrer"
                 className="action"

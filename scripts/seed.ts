@@ -2,6 +2,7 @@ import { config as loadEnv } from 'dotenv';
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
 import { showcaseApps, type NewShowcaseApp } from '../src/db/schema';
+import { galleryDemos } from './demos';
 
 loadEnv({ path: '.env.local' });
 
@@ -119,6 +120,7 @@ const apps: NewShowcaseApp[] = [
     featured: true,
     sortOrder: 5,
   },
+  ...galleryDemos(shot),
 ];
 
 async function main() {

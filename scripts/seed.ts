@@ -99,6 +99,26 @@ const apps: NewShowcaseApp[] = [
     featured: true,
     sortOrder: 1,
   },
+  {
+    slug: 'regional-latency',
+    name: 'Regional Latency Benchmark',
+    tagline: 'Where should your function run?',
+    description:
+      'Compare 30-day average query times from Neon Functions and Vercel Functions to Neon Postgres across regions. Filter by connection method or compare cold and hot queries.',
+    services: ['Postgres', 'Functions'],
+    stack: [
+      'Neon Functions and Vercel Functions run SELECT 1 every 15 minutes',
+      'Neon Postgres stores the measurements',
+      'Next.js displays the latency grid',
+    ],
+    liveUrl: 'https://neon.com/demos/regional-latency',
+    repoUrl: 'https://github.com/neondatabase/latency-benchmarks',
+    screenshotKey: 'regional-latency.png',
+    screenshotUrl: shot('regional-latency.png'),
+    accent: 'emerald',
+    featured: true,
+    sortOrder: 5,
+  },
 ];
 
 async function main() {

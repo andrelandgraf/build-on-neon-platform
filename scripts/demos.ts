@@ -6,7 +6,7 @@ const demos: Omit<NewShowcaseApp, 'screenshotKey' | 'screenshotUrl'>[] = [
     name: 'Software Factory',
     tagline: 'Follow a Vibecastly feature from issue to preview.',
     description:
-      'The board animates the agents. Moving the ticket starts a real pull request and creates an isolated database branch for the preview.',
+      'The hosted dashboard requires a presenter password. The repository explains how to run it locally. The agents are animated, but the pull request and preview database branch are real.',
     services: ['Postgres'],
     stack: ['Neon branches isolate schema changes', 'GitHub Actions builds the Vercel preview'],
     liveUrl: 'https://software-factory-ashen.vercel.app/',

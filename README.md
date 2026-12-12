@@ -4,6 +4,8 @@ A showcase of real apps built on the **Neon platform** — Postgres, Auth, Funct
 
 **Live demo:** https://build-on-neon-platform.vercel.app
 
+Choose a service to filter the gallery. The URL keeps the filter, for example `/?service=Object+Storage`. Select **All apps** to reset it. Open a screenshot or **Live demo** to try an app, **Code** to inspect its source or **Details** to see how it uses Neon.
+
 The twist: this site is itself a Neon demo. Its content lives in **Neon Postgres** and every screenshot streams from a **Neon Object Storage public bucket** — served **straight from Vercel, with no Neon Function in the loop**.
 
 ```
@@ -20,7 +22,7 @@ Most Neon-platform demos put a **Neon Function** in front of Object Storage (the
 
 ## Stack
 
-- **Next.js 15 (App Router)** on **Vercel** — server components only, `force-dynamic` so the showcase reads Postgres on every request.
+- **Next.js 15 (App Router)** on **Vercel**. The server reads the catalog from Postgres on each request.
 - **Neon Postgres** via `@neondatabase/serverless` (HTTP driver — one stateless fetch per query, ideal for serverless).
 - **Drizzle ORM** for the schema + typed queries.
 - **Neon Object Storage** `public_read` bucket for the screenshots.
@@ -38,7 +40,7 @@ build-on-neon-platform/
     │   ├── schema.ts       # showcase_apps table
     │   └── client.ts       # neon-http + drizzle
     ├── app/                # layout + page (the showcase, a server component)
-    └── components/         # showcase card, service badges, icons, logomark
+    └── components/         # showcase card, icons and Neon logo
 ```
 
 ## Local development

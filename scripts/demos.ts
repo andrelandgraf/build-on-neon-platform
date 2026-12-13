@@ -2,18 +2,6 @@ import type { NewShowcaseApp } from '../src/db/schema';
 
 const demos: Omit<NewShowcaseApp, 'screenshotKey' | 'screenshotUrl'>[] = [
   {
-    slug: 'software-factory',
-    name: 'Software Factory',
-    tagline: 'Follow a Vibecastly feature from issue to preview.',
-    description:
-      'The hosted dashboard requires a presenter password. The repository explains how to run it locally. The agents are animated, but the pull request and preview database branch are real.',
-    services: ['Postgres'],
-    stack: ['Neon branches isolate schema changes', 'GitHub Actions builds the Vercel preview'],
-    liveUrl: 'https://software-factory-ashen.vercel.app/',
-    repoUrl: 'https://github.com/andrelandgraf/agent-ready-postgres',
-    sortOrder: 6,
-  },
-  {
     slug: 'neon-realtime-todos',
     name: 'Neon Realtime Todos',
     tagline: 'Check off a task and watch it update in a second tab.',

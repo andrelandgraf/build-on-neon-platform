@@ -23,18 +23,7 @@ export const metadata: Metadata = {
   title,
   description,
   metadataBase: new URL("https://build-on-neon.vercel.app"),
-  openGraph: {
-    title,
-    description,
-    type: "website",
-    images: [{
-      url: "/opengraph-image.png",
-      type: "image/png",
-      width: 1200,
-      height: 630,
-      alt: "Apps built on Neon, with screenshots of Chat with Neon, Rate My Pricing and Branch Explorer.",
-    }],
-  },
+  openGraph: { title, description, type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

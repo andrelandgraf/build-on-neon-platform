@@ -21,8 +21,13 @@ export async function generateMetadata(
   const url = new URL("/", metadataBase ?? undefined);
   if (service) url.searchParams.set("service", service);
 
+  const images = openGraph?.images?.map((image) => ({
+    ...(typeof image === "object" && "url" in image ? image : { url: image }),
+    alt: "Apps built on Neon, with screenshots of Chat with Neon, Rate My Pricing and Branch Explorer.",
+  }));
+
   // Next 15 strips the query from root URLs when resolving against metadataBase.
-  return { metadataBase: null, openGraph: { ...openGraph, url: url.href } };
+  return { metadataBase: null, openGraph: { ...openGraph, url: url.href, images } };
 }
 
 export default async function Home({ searchParams }: Props) {

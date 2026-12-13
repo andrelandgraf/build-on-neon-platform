@@ -1,3 +1,4 @@
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { asc } from "drizzle-orm";
 import { db } from "@/db/client";
@@ -5,13 +6,36 @@ import { showcaseApps } from "@/db/schema";
 import { ShowcaseCard } from "@/components/showcase-card";
 
 type Query = { service?: string | string[] };
+type Props = { searchParams: Promise<Query> };
 
-export default async function Home({ searchParams }: { searchParams: Promise<Query> }) {
+function selectedService({ service }: Query) {
+  return Array.isArray(service) ? service[0] : service;
+}
+
+export async function generateMetadata(
+  { searchParams }: Props,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const { metadataBase, openGraph } = await parent;
+  const service = selectedService(await searchParams);
+  const url = new URL("/", metadataBase ?? undefined);
+  if (service) url.searchParams.set("service", service);
+
+  const images = openGraph?.images?.map((image) => ({
+    ...(typeof image === "object" && "url" in image ? image : { url: image }),
+    alt: "Apps built on Neon, with screenshots of Chat with Neon, Rate My Pricing and Branch Explorer.",
+  }));
+
+  // Next 15 strips the query from root URLs when resolving against metadataBase.
+  return { metadataBase: null, openGraph: { ...openGraph, url: url.href, images } };
+}
+
+export default async function Home({ searchParams }: Props) {
   const [apps, query] = await Promise.all([
     db.select().from(showcaseApps).orderBy(asc(showcaseApps.sortOrder)),
     searchParams,
   ]);
-  const service = Array.isArray(query.service) ? query.service[0] : query.service;
+  const service = selectedService(query);
   const services = [...new Set(apps.flatMap((app) => app.services).filter(Boolean))].sort();
   const results = service ? apps.filter((app) => app.services.includes(service)) : apps;
 

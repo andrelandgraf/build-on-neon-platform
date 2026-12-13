@@ -15,8 +15,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = "Build on Neon Platform";
-const description = "Browse apps by Neon service, try the live demos and explore the source code on GitHub.";
+const title = "Apps built on Neon: live demos and source code";
+const description =
+  "See how apps use Neon Postgres, Auth and Realtime. Filter by service, try live demos and explore the source code on GitHub.";
 
 export const metadata: Metadata = {
   title,

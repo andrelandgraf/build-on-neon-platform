@@ -10,7 +10,7 @@ const demos: Omit<NewShowcaseApp, 'screenshotKey' | 'screenshotUrl'>[] = [
     services: ['Postgres', 'Auth', 'Realtime'],
     stack: ['TanStack Start and TanStack DB', 'Drizzle ORM and Neon Auth'],
     liveUrl: 'https://neon-todo-six.vercel.app/',
-    repoUrl: 'https://github.com/andrelandgraf/neon-todo',
+    repoUrl: 'https://github.com/neon-solutions/neon-todo',
     sortOrder: 7,
   },
   {
@@ -22,7 +22,7 @@ const demos: Omit<NewShowcaseApp, 'screenshotKey' | 'screenshotUrl'>[] = [
     services: ['Postgres', 'Functions', 'AI Gateway'],
     stack: ['Postgres tracks jobs', 'Agents call models through the Neon AI Gateway'],
     liveUrl: '',
-    repoUrl: 'https://github.com/andrelandgraf/neon-todo-factory',
+    repoUrl: 'https://github.com/neon-solutions/neon-todo-factory',
     sortOrder: 8,
   },
   {
@@ -58,7 +58,7 @@ const demos: Omit<NewShowcaseApp, 'screenshotKey' | 'screenshotUrl'>[] = [
     services: ['Postgres', 'Realtime'],
     stack: ['Neon API for project management', 'TanStack DB for live updates'],
     liveUrl: 'https://neon-slop-fork.vercel.app/',
-    repoUrl: 'https://github.com/andrelandgraf/neon-slop-fork',
+    repoUrl: 'https://github.com/neon-solutions/neon-slop-fork',
     sortOrder: 11,
   },
   {
